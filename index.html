@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1A1208">
+<title>Japan Trip — Aug 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --red2: #E74C3C;
+  --cream: #FAF6F0;
+  --dark: #120D06;
+  --dark2: #1E1508;
+  --dark3: #2A1E0F;
+  --gold: #C9922A;
+  --gold2: #E8B84B;
+  --ink: #3D2B0E;
+  --muted: #8A7A62;
+  --muted2: #BFB09A;
+  --border: rgba(201,146,42,0.18);
+  --border2: rgba(201,146,42,0.35);
+  --white: #FFFFFF;
+  --green: #2E7D32;
+  --green2: #4CAF50;
+  --blue: #1565C0;
+  --blue2: #42A5F5;
+  --purple: #6A1B9A;
+  --purple2: #CE93D8;
+  --safe: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem 1.5rem 5rem;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(192,57,43,0.4) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 90% 100%, rgba(201,146,42,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 5% 70%, rgba(192,57,43,0.12) 0%, transparent 60%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  opacity: 0.035;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(201,146,42,1) 48px, rgba(201,146,42,1) 49px),
+    repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(201,146,42,1) 48px, rgba(201,146,42,1) 49px);
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 480px; width: 100%; }
+
+.hero-eyebrow {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 1.25rem;
+  opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(3.5rem, 18vw, 7rem);
+  font-weight: 800; line-height: 0.88; letter-spacing: -0.02em;
+  color: var(--white); margin-bottom: 0.4rem;
+  opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+}
+
+.hero-title span { color: var(--red2); display: block; font-size: 0.5em; letter-spacing: 0.15em; margin-top: 0.2em; }
+
+.hero-subtitle {
+  font-size: 0.82rem; color: var(--muted2); letter-spacing: 0.18em;
+  text-transform: uppercase; margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+}
+
+.hero-pills {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+}
+
+.pill {
+  background: rgba(201,146,42,0.12); border: 1px solid var(--border);
+  border-radius: 100px; padding: 0.45rem 1rem;
+  font-size: 0.72rem; font-weight: 500; color: var(--gold2); letter-spacing: 0.04em;
+}
+
+.scroll-cue {
+  position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; animation: fadeUp 1s 1.4s forwards;
+}
+
+.scroll-bar { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent); animation: pulse 1.6s ease-in-out infinite; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  padding: 0.75rem 1rem calc(0.75rem + var(--safe));
+  background: rgba(18,13,6,0.92); backdrop-filter: blur(24px) saturate(1.5);
+  border-top: 1px solid var(--border);
+  display: flex; gap: 0.25rem; justify-content: center;
+}
+
+.nav-btn {
+  flex: 1; max-width: 100px;
+  background: none; border: none;
+  color: var(--muted); font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 0.5rem 0.25rem 0.35rem;
+  border-radius: 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  transition: all 0.2s;
+}
+
+.nav-btn .nav-icon { font-size: 1.2rem; line-height: 1; }
+.nav-btn span { text-transform: uppercase; }
+.nav-btn.active { background: rgba(201,146,42,0.15); color: var(--gold2); }
+
+/* ===== MAIN ===== */
+.main {
+  max-width: 560px; margin: 0 auto;
+  padding: 2rem 1rem calc(5rem + var(--safe));
+}
+
+/* ===== SECTION LABELS ===== */
+.sec-label {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin: 2.5rem 0 1rem;
+}
+.sec-label:first-child { margin-top: 0; }
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+.sec-text { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+/* ===== PAGES ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== STATS BAR ===== */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; margin-bottom: 2rem;
+}
+
+.stat { background: var(--dark2); padding: 1.1rem 0.5rem; text-align: center; }
+.stat-n { font-family: 'Shippori Mincho', serif; font-size: 1.7rem; font-weight: 800; color: var(--gold2); display: block; line-height: 1; }
+.stat-l { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; display: block; }
+
+/* ===== AIRBNB INFO CARDS ===== */
+.airbnb-card {
+  background: var(--dark3); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+  position: relative; overflow: hidden;
+}
+.airbnb-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.airbnb-card.tokyo::before { background: linear-gradient(90deg, #C0392B, #E74C3C); }
+.airbnb-card.osaka::before { background: linear-gradient(90deg, #1565C0, #42A5F5); }
+.airbnb-badge { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted2); margin-bottom: 0.35rem; }
+.airbnb-name { font-family: 'Shippori Mincho', serif; font-size: 0.95rem; font-weight: 700; color: var(--cream); margin-bottom: 0.2rem; }
+.airbnb-addr { font-size: 0.75rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.6rem; }
+.airbnb-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.airbnb-meta-item { font-size: 0.72rem; color: var(--muted2); }
+.airbnb-meta-item strong { color: var(--gold2); }
+.map-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.75rem; padding: 0.4rem 0.9rem;
+  background: rgba(201,146,42,0.12); border: 1px solid var(--border);
+  border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+  color: var(--gold2); text-decoration: none; letter-spacing: 0.04em;
+}
+
+/* ===== DAY CARDS ===== */
+.day-card {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 18px; margin-bottom: 0.75rem; overflow: hidden;
+  transition: border-color 0.25s;
+}
+.day-card.open { border-color: var(--border2); }
+
+.day-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.25rem; cursor: pointer;
+}
+
+.day-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.6rem; font-weight: 800; color: var(--red2);
+  min-width: 2.2rem; line-height: 1; flex-shrink: 0;
+}
+
+.day-info { flex: 1; min-width: 0; }
+.day-date { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
+.day-title { font-family: 'Shippori Mincho', serif; font-size: 0.95rem; font-weight: 700; color: var(--cream); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.35rem; }
+
+.tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 100px; }
+.tag-r { background: rgba(192,57,43,0.18); color: #F08070; border: 1px solid rgba(192,57,43,0.3); }
+.tag-g { background: rgba(46,125,50,0.18); color: #88D88B; border: 1px solid rgba(46,125,50,0.3); }
+.tag-b { background: rgba(21,101,192,0.18); color: #90C8FF; border: 1px solid rgba(21,101,192,0.3); }
+.tag-o { background: rgba(201,146,42,0.15); color: var(--gold2); border: 1px solid var(--border); }
+.tag-p { background: rgba(106,27,154,0.2); color: var(--purple2); border: 1px solid rgba(106,27,154,0.3); }
+
+.day-chevron { color: var(--muted); font-size: 0.9rem; flex-shrink: 0; transition: transform 0.3s; }
+.day-card.open .day-chevron { transform: rotate(180deg); }
+
+.day-body { display: none; border-top: 1px solid var(--border); padding: 1rem 1.25rem 1.25rem; }
+.day-card.open .day-body { display: block; }
+
+/* TRAVEL TIME BANNER */
+.travel-banner {
+  background: rgba(201,146,42,0.08); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.6rem 0.9rem; margin-bottom: 1rem;
+  font-size: 0.72rem; color: var(--muted2); line-height: 1.5;
+}
+.travel-banner strong { color: var(--gold2); }
+.travel-banner .route { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+.travel-banner .route span { color: var(--cream); font-weight: 600; }
+.travel-banner .route .arr { color: var(--muted); font-size: 0.9em; }
+
+/* ACTIVITIES */
+.acts { display: flex; flex-direction: column; gap: 0.1rem; }
+
+.act {
+  display: flex; gap: 0.9rem; padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(201,146,42,0.08);
+}
+.act:last-child { border-bottom: none; padding-bottom: 0; }
+
+.act-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; flex-shrink: 0; margin-top: 0.05rem;
+}
+.i-r { background: rgba(192,57,43,0.18); }
+.i-g { background: rgba(46,125,50,0.18); }
+.i-b { background: rgba(21,101,192,0.18); }
+.i-o { background: rgba(201,146,42,0.15); }
+.i-p { background: rgba(106,27,154,0.18); }
+.i-gr { background: rgba(97,97,97,0.2); }
+
+.act-body { flex: 1; min-width: 0; }
+.act-name { font-family: 'Shippori Mincho', serif; font-size: 0.92rem; font-weight: 700; color: var(--cream); margin-bottom: 0.2rem; }
+.act-time { font-size: 0.65rem; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.act-notes { list-style: none; font-size: 0.76rem; color: var(--muted); line-height: 1.65; }
+.act-notes li { padding-left: 0.85rem; position: relative; margin-bottom: 0.05rem; }
+.act-notes li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; top: 0.18em; }
+.act-notes li.warn { color: #F08070; }
+.act-notes li.warn::before { content: '⚠'; color: var(--red2); }
+.act-notes li.tip { color: #88D88B; }
+.act-notes li.tip::before { content: '✓'; color: var(--green2); }
+
+.tkt {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin-top: 0.5rem; padding: 0.25rem 0.7rem;
+  border-radius: 100px; font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.tkt-free { background: rgba(46,125,50,0.15); border: 1px solid rgba(46,125,50,0.3); color: #88D88B; }
+.tkt-urgent { background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.3); color: #F08070; }
+.tkt-paid { background: rgba(201,146,42,0.12); border: 1px solid var(--border); color: var(--gold2); }
+.tkt-done { background: rgba(46,125,50,0.12); border: 1px solid rgba(46,125,50,0.3); color: #88D88B; }
+
+.bk-link {
+  display: inline-block; margin-top: 0.4rem;
+  font-size: 0.7rem; color: var(--gold); text-decoration: none;
+  border-bottom: 1px solid rgba(201,146,42,0.3);
+  word-break: break-all; line-height: 1.5;
+}
+
+/* LUGGAGE BOX */
+.luggage-box {
+  background: rgba(21,101,192,0.08); border: 1px solid rgba(21,101,192,0.25);
+  border-radius: 12px; padding: 0.85rem 1rem; margin: 1rem 0 0.5rem;
+}
+.luggage-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue2); margin-bottom: 0.5rem; }
+.luggage-notes { list-style: none; font-size: 0.74rem; color: var(--muted2); line-height: 1.7; }
+.luggage-notes li { padding-left: 0.85rem; position: relative; }
+.luggage-notes li::before { content: '📦'; position: absolute; left: 0; font-size: 0.6rem; top: 0.25em; }
+
+/* ===== PAYMENTS PAGE ===== */
+.pay-card {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+  position: relative; overflow: hidden; transition: all 0.22s;
+}
+.pay-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.pay-card.urgent::before { background: linear-gradient(90deg, var(--red), var(--red2)); }
+.pay-card.soon::before { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+.pay-card.done::before { background: linear-gradient(90deg, var(--green), var(--green2)); }
+.pay-card.free-c::before { background: linear-gradient(90deg, var(--blue), var(--blue2)); }
+
+.pay-badge { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 100px; display: inline-block; margin-bottom: 0.5rem; }
+.b-urgent { background: rgba(192,57,43,0.18); color: #F08070; }
+.b-soon { background: rgba(201,146,42,0.15); color: var(--gold2); }
+.b-done { background: rgba(46,125,50,0.18); color: #88D88B; }
+.b-free { background: rgba(21,101,192,0.18); color: #90C8FF; }
+
+.pay-name { font-family: 'Shippori Mincho', serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 0.15rem; }
+.pay-day { font-size: 0.68rem; color: var(--muted); margin-bottom: 0.6rem; }
+.pay-price { font-family: 'Shippori Mincho', serif; font-size: 1.6rem; font-weight: 800; color: var(--gold2); line-height: 1; }
+.pay-sub { font-size: 0.68rem; color: var(--muted); margin-bottom: 0.7rem; }
+.pay-notes { list-style: none; font-size: 0.74rem; color: var(--muted); line-height: 1.7; }
+.pay-notes li { padding-left: 0.85rem; position: relative; }
+.pay-notes li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; top: 0.18em; }
+
+/* ===== TIPS PAGE ===== */
+.tip-box {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+}
+.tip-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+.tip-list { list-style: none; font-size: 0.78rem; color: var(--muted); line-height: 1.75; }
+.tip-list li { padding-left: 1rem; position: relative; margin-bottom: 0.1rem; }
+.tip-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.55rem; top: 0.38em; }
+.tip-list li strong { color: var(--muted2); }
+
+/* WORDS PAGE */
+.word-card {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 0.5rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.word-jp { font-family: 'Shippori Mincho', serif; font-size: 1.2rem; font-weight: 800; color: var(--gold2); min-width: 90px; line-height: 1.2; }
+.word-rom { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.06em; margin-top: 0.1rem; font-style: italic; }
+.word-body { flex: 1; }
+.word-en { font-size: 0.85rem; font-weight: 600; color: var(--cream); margin-bottom: 0.2rem; }
+.word-use { font-size: 0.72rem; color: var(--muted); line-height: 1.55; }
+
+/* TRANSPORT CARD */
+.trans-card {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 0.5rem;
+}
+.trans-route { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.trans-from { font-family: 'Shippori Mincho', serif; font-size: 0.88rem; font-weight: 700; color: var(--cream); }
+.trans-arrow { color: var(--gold); font-size: 0.9rem; }
+.trans-time { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold2); background: rgba(201,146,42,0.12); padding: 0.15rem 0.55rem; border-radius: 100px; }
+.trans-detail { font-size: 0.74rem; color: var(--muted); line-height: 1.6; }
+.trans-detail strong { color: var(--muted2); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.5; transform: scaleY(0.6); }
+}
+
+.fade-in { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.fade-in.vis { opacity: 1; transform: translateY(0); }
+
+/* FOOTER */
+.footer { text-align: center; padding: 2rem 1rem 1rem; color: var(--muted); font-size: 0.7rem; letter-spacing: 0.12em; }
+.footer-jp { font-family: 'Shippori Mincho', serif; font-size: 1.6rem; color: rgba(201,146,42,0.25); display: block; margin-bottom: 0.5rem; }
+
+/* MOBILE TWEAKS */
+@media (max-width: 360px) {
+  .hero-title { font-size: 3rem; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">August 10 – 19, 2025 &nbsp;·&nbsp; 10 Days</div>
+    <div class="hero-title">JAPAN<span>旅行</span></div>
+    <div class="hero-subtitle">Tokyo · Kyoto · Osaka · Kobe</div>
+    <div class="hero-pills">
+      <span class="pill">✈ Depart Aug 9 — Chicago</span>
+      <span class="pill">🛬 Land Aug 10 — Haneda</span>
+      <span class="pill">✈ Fly Home Aug 19 — 5:15 PM</span>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-bar"></div>
+    scroll
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="go('itinerary',this)"><span class="nav-icon">🗓</span><span>Days</span></button>
+  <button class="nav-btn" onclick="go('tickets',this)"><span class="nav-icon">🎟</span><span>Tickets</span></button>
+  <button class="nav-btn" onclick="go('transport',this)"><span class="nav-icon">🚄</span><span>Transport</span></button>
+  <button class="nav-btn" onclick="go('words',this)"><span class="nav-icon">🇯🇵</span><span>Words</span></button>
+  <button class="nav-btn" onclick="go('tips',this)"><span class="nav-icon">💡</span><span>Tips</span></button>
+</nav>
+
+<div class="main">
+
+<!-- ============================================================ -->
+<!-- ITINERARY PAGE -->
+<!-- ============================================================ -->
+<div id="pg-itinerary" class="page active">
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Trip Overview</div><div class="sec-line"></div></div>
+
+  <div class="stats fade-in">
+    <div class="stat"><span class="stat-n">10</span><span class="stat-l">Days</span></div>
+    <div class="stat"><span class="stat-n">4</span><span class="stat-l">Cities</span></div>
+    <div class="stat"><span class="stat-n">2</span><span class="stat-l">Airbnbs</span></div>
+    <div class="stat"><span class="stat-n">5</span><span class="stat-l">Tickets</span></div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Your Airbnbs</div><div class="sec-line"></div></div>
+
+  <div class="airbnb-card tokyo fade-in">
+    <div class="airbnb-badge">📍 Tokyo Airbnb · Aug 10–14</div>
+    <div class="airbnb-name">Hirai, Edogawa City</div>
+    <div class="airbnb-addr">5-chōme-14-8 Hirai, Edogawa City, Tokyo Prefecture 132-0035, Japan</div>
+    <div class="airbnb-meta">
+      <div class="airbnb-meta-item">🚉 Nearest Station: <strong>Hirai Station</strong> (JR Sobu Line)</div>
+      <div class="airbnb-meta-item">⏱ To central Tokyo: <strong>~18 min to Akihabara</strong></div>
+      <div class="airbnb-meta-item">⏱ To Haneda Airport: <strong>~50 min</strong></div>
+      <div class="airbnb-meta-item">🏪 Nearby: <strong>FamilyMart on Hirai main street</strong></div>
+    </div>
+    <a class="map-btn" href="https://maps.google.com/?q=5-chome-14-8+Hirai+Edogawa+Tokyo" target="_blank">📍 Open in Maps</a>
+  </div>
+
+  <div class="airbnb-card osaka fade-in">
+    <div class="airbnb-badge">📍 Osaka Airbnb · Aug 14–19</div>
+    <div class="airbnb-name">Sangenyanishi, Taishō-ku</div>
+    <div class="airbnb-addr">2-chōme-3-12 Sangenyanishi 101, Taishō-ku, Osaka 551-0001, Japan</div>
+    <div class="airbnb-meta">
+      <div class="airbnb-meta-item">🚉 Nearest Station: <strong>Taisho Station</strong> (JR Osaka Loop / Osaka Metro Nagahori)</div>
+      <div class="airbnb-meta-item">⏱ To Dotonbori/Namba: <strong>~15 min by train</strong></div>
+      <div class="airbnb-meta-item">⏱ To Shin-Osaka (Shinkansen): <strong>~20 min</strong></div>
+      <div class="airbnb-meta-item">⏱ To Kyoto: <strong>~30 min (JR Kyoto Line from Osaka Station)</strong></div>
+    </div>
+    <a class="map-btn" href="https://maps.google.com/?q=2-chome-3-12+Sangenyanishi+Taisho+Osaka" target="_blank">📍 Open in Maps</a>
+  </div>
+
+  <div class="luggage-box fade-in">
+    <div class="luggage-title">📦 Luggage Delivery (Takuhaibin) — Day 5 Tip</div>
+    <ul class="luggage-notes">
+      <li>When moving from Tokyo Airbnb → Osaka Airbnb, use <strong>Yamato Transport</strong> luggage delivery service</li>
+      <li>Drop bags at any convenience store (7-Eleven, FamilyMart, Lawson) by morning</li>
+      <li>Bags arrive at your Osaka Airbnb the <strong>next day</strong> — costs ~¥1,500–2,000 (~$10–13) per bag</li>
+      <li>This means you travel on the Shinkansen <strong>with just a daypack</strong> — way easier</li>
+      <li>Nearest drop-off: FamilyMart on Hirai main street (5 min walk from Tokyo Airbnb)</li>
+      <li>Send them Aug 13 night to arrive Aug 14 evening, or send Aug 14 morning to arrive Aug 15</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">📍 Tokyo — Aug 10–14</div><div class="sec-line"></div></div>
+
+  <!-- DAY 1 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">01</div>
+      <div class="day-info">
+        <div class="day-date">Sunday · August 10</div>
+        <div class="day-title">Arrival — Settle In 🛬</div>
+        <div class="day-tags"><span class="tag tag-b">Travel</span><span class="tag tag-o">Easy Day</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🛬 <span>Haneda Airport</span> <span class="arr">→</span> <span>Hirai Airbnb</span></div>
+        <strong>~50 min</strong> · Take Keikyu Line from Haneda to Shinagawa, then JR Sobu Line to Hirai Station · ~¥700
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-b">✈</div>
+          <div class="act-body">
+            <div class="act-name">Depart Chicago 12:15 PM · Land Haneda 3:25 PM (Aug 10)</div>
+            <ul class="act-notes">
+              <li>Flight crosses the date line — you lose a day going over</li>
+              <li class="warn">Get cash at Haneda ATM before leaving the airport — 7-Eleven ATM inside terminal, accepts foreign cards</li>
+              <li>Get ¥30,000–50,000 cash (~$200–330) to start — Japan is very cash-heavy</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Check In — Hirai Airbnb</div>
+            <div class="act-time">Arrive ~5:00–5:30 PM</div>
+            <ul class="act-notes">
+              <li>Hirai Station (JR Sobu Line) — 5 min walk to Airbnb</li>
+              <li>Drop bags, shower, change — you've been traveling for 15+ hours</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">🍜</div>
+          <div class="act-body">
+            <div class="act-name">Dinner Near Airbnb</div>
+            <div class="act-time">~7:00 PM · Keep it local and easy</div>
+            <ul class="act-notes">
+              <li>Walk Hirai main street — ramen shops and izakayas within 5–10 min walk</li>
+              <li class="tip">Just point at the plastic food models in the window if you can't read the menu — totally normal in Japan</li>
+              <li>Early night — jet lag will hit hard, tomorrow starts at 8 AM</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Explore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">02</div>
+      <div class="day-info">
+        <div class="day-date">Tuesday · August 11</div>
+        <div class="day-title">Tsukiji · Sensō-ji · Skytree · Akihabara</div>
+        <div class="day-tags"><span class="tag tag-o">Start 8 AM</span><span class="tag tag-b">Buy: Skytree</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Hirai</span> <span class="arr">→</span> <span>Tsukiji</span></div>
+        <strong>~35 min</strong> · JR Sobu Line from Hirai → Ochanomizu, then Metro Hibiya Line to Tsukiji Station · ~¥300<br><br>
+        Route for the day: <strong>Tsukiji → Asakusa (Sensō-ji) → Skytree → Akihabara → Hirai</strong><br>
+        Everything on the east side of Tokyo — no backtracking ✓
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-o">🐟</div>
+          <div class="act-body">
+            <div class="act-name">Tsukiji Outer Market</div>
+            <div class="act-time">8:00–9:30 AM · ~35 min from Airbnb</div>
+            <ul class="act-notes">
+              <li class="warn">Stalls close by 1 PM — you MUST come here first</li>
+              <li>Walk around and compare prices before buying anything</li>
+              <li>Must try: fatty tuna (otoro) sashimi, wagyu beef skewers, tamagoyaki egg roll</li>
+              <li>Grab breakfast here — cheap, incredible, and worth it</li>
+            </ul>
+            <span class="tkt tkt-free">Free Entry</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">⛩</div>
+          <div class="act-body">
+            <div class="act-name">Sensō-ji Temple + Nakamise Street</div>
+            <div class="act-time">10:00–11:00 AM · 20 min from Tsukiji via Metro</div>
+            <ul class="act-notes">
+              <li>Walk all of Nakamise Street on the way in — snacks, souvenirs, kimono rentals</li>
+              <li>The giant red Kaminarimon gate is the most photographed spot in Tokyo</li>
+              <li class="tip">Don't eat while walking — considered disrespectful near the temple</li>
+            </ul>
+            <span class="tkt tkt-free">Free Entry</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-b">🗼</div>
+          <div class="act-body">
+            <div class="act-name">Tokyo Skytree</div>
+            <div class="act-time">11:30 AM–1:00 PM · 10 min walk from Sensō-ji</div>
+            <ul class="act-notes">
+              <li>Opens 10 AM weekdays — book the morning slot in advance</li>
+              <li>Get the combo ticket: Tembo Deck (350m) + Tembo Galleria (450m)</li>
+              <li>On clear days you can see Mt. Fuji from the top</li>
+              <li>Glass floor panel at 350m — absolutely do not skip</li>
+              <li>Buying online saves ¥500 vs buying at the counter on the day</li>
+            </ul>
+            <span class="tkt tkt-paid">¥3,500 (~$23) · Buy 1–2 Weeks Before</span>
+            <br><a class="bk-link" href="https://en.tokyo-skytree.jp/ticket/" target="_blank">en.tokyo-skytree.jp/ticket</a>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-p">🎮</div>
+          <div class="act-body">
+            <div class="act-name">Akihabara Electric Town</div>
+            <div class="act-time">2:30–6:00 PM · 10 min from Skytree by train</div>
+            <ul class="act-notes">
+              <li>Yodobashi Akiba is the main store — 7+ floors of electronics, tax-free for tourists</li>
+              <li class="warn">Bring your passport — required for tax-free shopping</li>
+              <li>Explore the side streets away from the main drag — retro games, figures, rare finds</li>
+              <li>Budget yourself 3+ hours here easily</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Explore</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-gr">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Back to Hirai Airbnb</div>
+            <div class="act-time">~6:30 PM · 15 min from Akihabara via JR Sobu Line</div>
+            <ul class="act-notes"><li>Akihabara → Hirai: direct JR Sobu Line, ~6 stops, ~15 min</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">03</div>
+      <div class="day-info">
+        <div class="day-date">Wednesday · August 12</div>
+        <div class="day-title">Mt. Fuji Private Tour 🗻</div>
+        <div class="day-tags"><span class="tag tag-g">✓ Paid $91.68</span><span class="tag tag-r">Leave 7:30 AM</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Hirai</span> <span class="arr">→</span> <span>Tokyo Station Hotel</span></div>
+        <strong>~30 min</strong> · JR Sobu Line from Hirai → Tokyo Station · ~¥200 · Leave Airbnb by 7:30 AM
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-g">🗻</div>
+          <div class="act-body">
+            <div class="act-name">Mt. Fuji Private Tour — PAID ✓</div>
+            <div class="act-time">Meet 8:00 AM · Tokyo Station Hotel lobby</div>
+            <ul class="act-notes">
+              <li>Meet address: 1 Chome-9-1 Marunouchi, Chiyoda City, Tokyo 100-0005 (Tokyo Station Hotel)</li>
+              <li class="warn">Leave Airbnb by 7:30 AM sharp — Tokyo Station is 30 min away</li>
+              <li class="warn">Wear layers — Fuji 5th station can be 65–75°F even in August, summit much colder</li>
+              <li>Bring cash for food, drinks, and souvenirs at the 5th station</li>
+              <li>Tour returns to Tokyo evening — great dinner near Tokyo Station after</li>
+            </ul>
+            <span class="tkt tkt-done">$91.68 · Already Paid ✓ · Owe Kevin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">04</div>
+      <div class="day-info">
+        <div class="day-date">Thursday · August 13</div>
+        <div class="day-title">TeamLab · Harajuku · Shibuya · Sumo · Tower</div>
+        <div class="day-tags"><span class="tag tag-r">🚨 2 Tickets</span><span class="tag tag-o">Start 7:30 AM</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        Route: <strong>Toyosu (TeamLab) → Harajuku → Shibuya → Shinjuku (Sumo) → Tokyo Tower → Hirai</strong><br>
+        Moves west across Tokyo then back east — efficient loop ✓
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-p">🎨</div>
+          <div class="act-body">
+            <div class="act-name">TeamLab Planets — Toyosu</div>
+            <div class="act-time">8:30–10:00 AM · ~40 min from Hirai</div>
+            <ul class="act-notes">
+              <li class="warn">Book the earliest morning slot — sells out 1+ month in advance in August</li>
+              <li>From Hirai: JR Sobu → Kiyosumi-shirakawa (Metro Hanzomon) → Shin-Toyosu (Yurikamome)</li>
+              <li>You go barefoot — lockers provided for shoes. Bring easy slip-on shoes</li>
+              <li class="warn">Water features — do NOT wear white clothes or anything you'd hate getting wet</li>
+              <li>Allow ~1.5 hrs inside the museum</li>
+            </ul>
+            <span class="tkt tkt-urgent">🚨 ¥3,600 (~$24) · Buy Immediately</span>
+            <br><a class="bk-link" href="https://teamlabplanets.dmm.com/en" target="_blank">teamlabplanets.dmm.com/en</a>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">⛩</div>
+          <div class="act-body">
+            <div class="act-name">Meiji Jingu → Harajuku</div>
+            <div class="act-time">11:30 AM–1:00 PM · ~30 min from Toyosu via Metro</div>
+            <ul class="act-notes">
+              <li>Peaceful forested shrine — complete contrast to the city around it</li>
+              <li>After the shrine, walk Takeshita Street: most extreme street fashion in Japan</li>
+              <li>Grab lunch in Harajuku — tons of options on and around Takeshita Street</li>
+            </ul>
+            <span class="tkt tkt-free">Free</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🚦</div>
+          <div class="act-body">
+            <div class="act-name">Shibuya Crossing</div>
+            <div class="act-time">2:00–3:00 PM · 5 min from Harajuku</div>
+            <ul class="act-notes">
+              <li>Grab a window seat at the Starbucks above the crossing for the best overhead view</li>
+              <li>Most electric in the afternoon rush — walk the crossing too, don't just watch</li>
+            </ul>
+            <span class="tkt tkt-free">Free</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">🥋</div>
+          <div class="act-body">
+            <div class="act-name">Kabukicho + Sumo Wrestling Show</div>
+            <div class="act-time">6:00–8:30 PM · 10 min from Shibuya to Shinjuku</div>
+            <ul class="act-notes">
+              <li>August = no official tournament — this Shinjuku show is the best tourist option</li>
+              <li>Includes dinner (chicken hot pot) + photo op with wrestlers</li>
+              <li>Walk around Kabukicho before the show — Tokyo's wildest entertainment district</li>
+              <li class="tip">If time, check Golden Gai nearby — maze of tiny 6-seat bars, one of the best spots in Tokyo</li>
+            </ul>
+            <span class="tkt tkt-urgent">🚨 ~$69–$76 · Buy Immediately</span>
+            <br><a class="bk-link" href="https://www.getyourguide.com/tokyo-l193/tokyo-shinjuku-sumo-show-experience-with-photo-t1042988" target="_blank">GetYourGuide — Shinjuku Sumo Show</a>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🗼</div>
+          <div class="act-body">
+            <div class="act-name">Tokyo Tower</div>
+            <div class="act-time">9:00–10:30 PM · 20 min from Shinjuku · Open until 11 PM</div>
+            <ul class="act-notes">
+              <li>End the night here — stunning lit up in orange and white at night</li>
+              <li>Go up the observation deck (~$12) for one of the best night views in Tokyo</li>
+            </ul>
+            <span class="tkt tkt-free">Free to View · Deck ~$12</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-gr">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Back to Hirai — Last Night in Tokyo</div>
+            <div class="act-time">~11:30 PM · Tokyo Tower → Hirai ~40 min via Metro + JR Sobu</div>
+            <ul class="act-notes">
+              <li class="warn">Tonight: send luggage via Yamato delivery (FamilyMart near Airbnb) before midnight</li>
+              <li>Pack your carry-on for the Shinkansen tomorrow — bags arrive in Osaka the next day</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">05</div>
+      <div class="day-info">
+        <div class="day-date">Friday · August 14</div>
+        <div class="day-title">Tokyo → Osaka — Travel Day 🚄</div>
+        <div class="day-tags"><span class="tag tag-b">Check Out 11 AM</span><span class="tag tag-r">Arrive Osaka 4 PM</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Hirai Airbnb</span> <span class="arr">→</span> <span>Osaka Airbnb (Taisho)</span></div>
+        <strong>~4 hrs total</strong> · Hirai (JR Sobu) → Tokyo Station → Shinkansen → Osaka Station → Taisho Station (~15 min) · Total fare ~¥14,000
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-r">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Check Out Tokyo Airbnb</div>
+            <div class="act-time">11:00 AM · Leave with carry-on only</div>
+            <ul class="act-notes">
+              <li>Main bags should already be shipped via Yamato from last night</li>
+              <li>Get breakfast nearby before heading to the station</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-b">🚄</div>
+          <div class="act-body">
+            <div class="act-name">Shinkansen — Tokyo to Osaka</div>
+            <div class="act-time">~1:00 PM departure · ~3 hrs 30 min</div>
+            <ul class="act-notes">
+              <li>Hirai → Tokyo Station: JR Sobu Line, ~30 min, ~¥200</li>
+              <li>Take the Tokaido Shinkansen (Hikari or Nozomi) from Tokyo → Shin-Osaka</li>
+              <li class="tip">Sit on the right side of the train (seats A/B) for Mt. Fuji views around Shizuoka</li>
+              <li>Shin-Osaka → Osaka Station: 2 min on JR. Osaka Station → Taisho Station: Osaka Loop Line, ~10 min</li>
+              <li>Arrive Osaka Airbnb ~4:30–5:00 PM</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🏯</div>
+          <div class="act-body">
+            <div class="act-name">Osaka Castle Grounds — First Osaka Stop</div>
+            <div class="act-time">~5:30 PM · ~20 min from Osaka Airbnb</div>
+            <ul class="act-notes">
+              <li>From Taisho Station: Osaka Loop Line → Morinomiya Station, ~15 min</li>
+              <li>Free to walk the park and moat — beautiful first look at Osaka</li>
+              <li>Museum inside: ~$5 but closes at 5 PM — skip today, just walk the grounds</li>
+              <li>Grab dinner in the area, head home, rest up</li>
+            </ul>
+            <span class="tkt tkt-free">Free (Grounds)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">📍 Kyoto — Aug 15–16</div><div class="sec-line"></div></div>
+
+  <!-- DAY 6 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">06</div>
+      <div class="day-info">
+        <div class="day-date">Saturday · August 15</div>
+        <div class="day-title">Kyoto East — Fushimi · Kiyomizudera · Gion · Nishiki</div>
+        <div class="day-tags"><span class="tag tag-r">Leave 5:15 AM</span><span class="tag tag-g">Mostly Free</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Osaka (Taisho)</span> <span class="arr">→</span> <span>Fushimi Inari, Kyoto</span></div>
+        <strong>~45 min</strong> · Taisho Station → Osaka Station (Loop Line, 10 min) → Kyoto Station (JR Kaisoku, 18 min) → Inari Station (JR Nara Line, 5 min) · ~¥1,100<br><br>
+        Day route: <strong>Fushimi → Kiyomizudera → Gion → Nishiki → (Kinkakuji optional) → back to Osaka</strong>
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-r">⛩</div>
+          <div class="act-body">
+            <div class="act-name">Fushimi Inari Taisha</div>
+            <div class="act-time">6:00 AM · Leave Airbnb by 5:15 AM · Open 24/7</div>
+            <ul class="act-notes">
+              <li class="tip">Go at 6 AM — near-empty gates, golden morning light, no tour groups</li>
+              <li>Hike as far up as you can — the crowds thin out fast above the first gate area</li>
+              <li>Full hike to the top is ~2 hrs — even halfway is stunning</li>
+              <li>Hundreds of torii gates winding up a forested mountain — most photogenic thing in Japan</li>
+            </ul>
+            <span class="tkt tkt-free">Free · Open 24/7</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🏯</div>
+          <div class="act-body">
+            <div class="act-name">Kiyomizudera Temple</div>
+            <div class="act-time">9:00–10:30 AM · 20 min from Fushimi by bus/taxi</div>
+            <ul class="act-notes">
+              <li>Giant wooden stage hanging off a cliff — panoramic views over Kyoto's rooftops</li>
+              <li>Opens at 6 AM — go before the tour buses arrive</li>
+              <li>Walk down Sannen-zaka and Ninen-zaka cobblestone streets after — most charming streets in Kyoto</li>
+            </ul>
+            <span class="tkt tkt-paid">¥500 (~$3) · Pay at gate</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">🏮</div>
+          <div class="act-body">
+            <div class="act-name">Gion District</div>
+            <div class="act-time">11:00 AM–12:30 PM · 15 min walk from Kiyomizudera</div>
+            <ul class="act-notes">
+              <li>Walk Hanamikoji Street — most photogenic street in Japan</li>
+              <li>Grab lunch in Gion — restaurants and cafes all along the main street</li>
+              <li>Higher chance of spotting geiko/maiko in the late afternoon here</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Walk</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🥢</div>
+          <div class="act-body">
+            <div class="act-name">Nishiki Market</div>
+            <div class="act-time">1:00–2:00 PM · 10 min walk from Gion</div>
+            <ul class="act-notes">
+              <li>Kyoto's covered food street — 400+ year old market, 100+ stalls</li>
+              <li>Try: fresh tofu skewers, pickles, matcha ice cream, grilled crab</li>
+              <li>Gets crowded fast — go through once, eat, don't linger</li>
+            </ul>
+            <span class="tkt tkt-free">Free Entry</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">✨</div>
+          <div class="act-body">
+            <div class="act-name">Kinkakuji — Golden Pavilion (Optional)</div>
+            <div class="act-time">3:00–4:00 PM · 30 min from Nishiki by bus</div>
+            <ul class="act-notes">
+              <li class="warn">Closes at 5 PM — only do this if you have the energy after a full day</li>
+              <li>Gold-leafed temple reflecting in the pond — genuinely surreal in person</li>
+              <li>Skip if tired — the east side today was already packed with highlights</li>
+            </ul>
+            <span class="tkt tkt-paid">¥500 (~$3) · Pay at gate</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-gr">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Back to Osaka Airbnb</div>
+            <div class="act-time">~6:00–7:00 PM · 45 min from central Kyoto</div>
+            <ul class="act-notes"><li>Kyoto Station → Osaka Station (JR Kaisoku, 18 min) → Taisho (Loop Line, 10 min)</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">07</div>
+      <div class="day-info">
+        <div class="day-date">Sunday · August 16</div>
+        <div class="day-title">Arashiyama · Nara 🎋🦌</div>
+        <div class="day-tags"><span class="tag tag-r">Leave 5:30 AM</span><span class="tag tag-g">Mostly Free</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        Morning: <strong>Osaka → Arashiyama</strong> (~65 min · Taisho → Osaka → Kyoto → Arashiyama via Sagano/San-in Line)<br>
+        Afternoon: <strong>Arashiyama → Nara</strong> (~75 min · back to Kyoto Station → JR Nara Line to Nara)<br>
+        Evening: <strong>Nara → Osaka Airbnb</strong> (~50 min · JR or Kintetsu Nara → Osaka)
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-g">🎋</div>
+          <div class="act-body">
+            <div class="act-name">Arashiyama Bamboo Forest</div>
+            <div class="act-time">7:00–8:00 AM · Open 24/7 · Leave Airbnb 5:30 AM</div>
+            <ul class="act-notes">
+              <li class="tip">Go at dawn — bamboo towers 20 meters overhead, no crowds, surreal lighting</li>
+              <li>After bamboo: walk Tenryu-ji temple garden (opens 8:30 AM, ¥500)</li>
+              <li>Walk to Togetsukyo Bridge for mountain backdrop photos — 10 min from bamboo grove</li>
+            </ul>
+            <span class="tkt tkt-free">Free · Open 24/7</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-b">🌉</div>
+          <div class="act-body">
+            <div class="act-name">Togetsukyo Bridge & Oi River</div>
+            <div class="act-time">8:30–9:30 AM</div>
+            <ul class="act-notes">
+              <li>Iconic bridge with bamboo mountains behind it — best photos of Arashiyama</li>
+              <li>Rent a rowboat on the river (¥1,200/hr) if you want</li>
+              <li>Grab breakfast in one of the riverside cafes before heading to Nara</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Walk</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🦌</div>
+          <div class="act-body">
+            <div class="act-name">Nara Park — Deer Feeding</div>
+            <div class="act-time">12:00–2:30 PM · ~75 min from Arashiyama</div>
+            <ul class="act-notes">
+              <li>1,200+ free-roaming deer that bow and eat crackers from your hand</li>
+              <li>Buy shika senbei (deer crackers) from vendors near the park entrance — ~¥200</li>
+              <li class="warn">The deer are wild — they will headbutt you for crackers, keep bags zipped</li>
+              <li>Walk to Todai-ji from the park entrance — ~10 min</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Enter Park</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-r">🏛</div>
+          <div class="act-body">
+            <div class="act-name">Todai-ji Temple</div>
+            <div class="act-time">2:30–3:30 PM · Inside Nara Park</div>
+            <ul class="act-notes">
+              <li>World's largest bronze Buddha — 50 feet tall, inside the world's largest wooden building</li>
+              <li>UNESCO World Heritage Site — genuinely impressive in person</li>
+            </ul>
+            <span class="tkt tkt-paid">¥600 (~$4) · Pay at gate</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-gr">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Back to Osaka Airbnb</div>
+            <div class="act-time">~5:00–6:00 PM</div>
+            <ul class="act-notes">
+              <li>Nara → Osaka: JR Yamatoji Line (~35 min) or Kintetsu Nara Line (~35 min)</li>
+              <li>Osaka station → Taisho (Loop Line, ~10 min)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">📍 Osaka — Aug 17–19</div><div class="sec-line"></div></div>
+
+  <!-- DAY 8 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">08</div>
+      <div class="day-info">
+        <div class="day-date">Monday · August 17</div>
+        <div class="day-title">Universal Studios Japan 🎢</div>
+        <div class="day-tags"><span class="tag tag-r">🚨 Buy Now</span><span class="tag tag-o">Opens 9 AM</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Osaka Airbnb (Taisho)</span> <span class="arr">→</span> <span>USJ</span></div>
+        <strong>~30 min</strong> · Taisho Station → Osaka Station (Loop Line, 10 min) → Universal City Station (JR Yumesaki Line, 8 min) · ~¥400
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-r">🎢</div>
+          <div class="act-body">
+            <div class="act-name">Universal Studios Japan — Full Day</div>
+            <div class="act-time">9:00 AM – 9:00 PM · Leave Airbnb 8:00 AM</div>
+            <ul class="act-notes">
+              <li class="warn">Cannot buy at the gate anymore — online only. Sells out in August</li>
+              <li class="warn">Download the official USJ app BEFORE you go — essential for timed entries</li>
+              <li class="tip">Arrive right at 9 AM opening — run straight to Super Nintendo World to grab your timed entry pass in the app</li>
+              <li>Must-do rides: Mario Kart Koopa's Challenge, Flying Dinosaur coaster, Harry Potter Forbidden Journey</li>
+              <li>Donkey Kong Country opened in 2024 — add it to the list</li>
+              <li>Park runs until 9–10 PM in August — full day possible</li>
+              <li>Monday = less crowded than weekend ✓</li>
+            </ul>
+            <span class="tkt tkt-urgent">🚨 ¥11,900 (~$80) · Buy Immediately</span>
+            <br><a class="bk-link" href="https://www.usjticketing.com/" target="_blank">usjticketing.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 9 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">09</div>
+      <div class="day-info">
+        <div class="day-date">Tuesday · August 18</div>
+        <div class="day-title">Suma Beach · Kobe · Nunobiki Ropeway 🌊</div>
+        <div class="day-tags"><span class="tag tag-b">Beach Day</span><span class="tag tag-o">Ropeway Ticket</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Osaka (Taisho)</span> <span class="arr">→</span> <span>Suma Beach</span></div>
+        <strong>~45 min</strong> · Taisho → Osaka Station (Loop, 10 min) → Suma Station (JR Kobe Line, 30 min) · ~¥800<br><br>
+        Day route: <strong>Suma Beach → Kobe Chinatown → Harborland → Shin-Kobe (Nunobiki) → Osaka Airbnb</strong><br>
+        All stops heading east back toward Osaka — no backtracking ✓
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-b">🏖</div>
+          <div class="act-body">
+            <div class="act-name">Suma Beach</div>
+            <div class="act-time">9:00 AM–12:00 PM · 1 min walk from JR Suma Station</div>
+            <ul class="act-notes">
+              <li>Arrive early — fills up fast on a Tuesday in August (~85–95°F)</li>
+              <li>Clean sand, warm water, views over the Seto Inland Sea</li>
+              <li>Convenience store (Lawson) just outside the station for snacks/drinks</li>
+              <li class="tip">Bring water and sunscreen — sun is intense in August</li>
+            </ul>
+            <span class="tkt tkt-free">Free</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">🥟</div>
+          <div class="act-body">
+            <div class="act-name">Kobe Chinatown (Nankinmachi) — Lunch</div>
+            <div class="act-time">12:30–1:30 PM · 20 min from Suma by JR Kobe Line to Motomachi</div>
+            <ul class="act-notes">
+              <li>Graze through the stalls: dumplings, pork buns, duck wraps, sweet buns</li>
+              <li>Compact district — easy to see in 30–45 min while eating</li>
+            </ul>
+            <span class="tkt tkt-free">Free Entry</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-b">🌊</div>
+          <div class="act-body">
+            <div class="act-name">Kobe Harborland + Meriken Park</div>
+            <div class="act-time">2:00–3:30 PM · 5 min walk from Chinatown</div>
+            <ul class="act-notes">
+              <li>Waterfront park with the iconic red Kobe Port Tower</li>
+              <li>Walk the harbor promenade, get a coffee, relax before the ropeway</li>
+            </ul>
+            <span class="tkt tkt-free">Free to Walk</span>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-g">🚠</div>
+          <div class="act-body">
+            <div class="act-name">Nunobiki Herb Garden + Ropeway</div>
+            <div class="act-time">4:30–7:30 PM · 20 min from Harborland to Shin-Kobe Station</div>
+            <ul class="act-notes">
+              <li>5 min walk from Shin-Kobe Station (Shinkansen station)</li>
+              <li>August: ropeway runs until 8:15 PM — catch the sunset from 400m up</li>
+              <li class="tip">Ride gondola all the way to the top, walk down through the garden, take ropeway from the middle station back down</li>
+              <li>Views of Kobe, the harbor, and Osaka Bay with city lights starting to glow</li>
+              <li>Klook saves ¥200 vs buying on site</li>
+            </ul>
+            <span class="tkt tkt-paid">¥2,000 (~$13) · Buy Anytime on Klook</span>
+            <br><a class="bk-link" href="https://www.klook.com/en-US/activity/37865-kobe-nunobiki-herb-gardens-ticket/" target="_blank">klook.com — Nunobiki Herb Garden</a>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-gr">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Back to Osaka Airbnb</div>
+            <div class="act-time">~8:30–9:00 PM · 35 min from Shin-Kobe</div>
+            <ul class="act-notes">
+              <li>Shin-Kobe → Sannomiya (short walk or bus) → Osaka Station (JR Kobe Line, 20 min) → Taisho</li>
+              <li class="warn">Tonight: pack everything — you check out tomorrow morning</li>
+              <li>Check in for your flight online tonight to save time at the airport tomorrow</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 10 -->
+  <div class="day-card fade-in" onclick="tog(this)">
+    <div class="day-header">
+      <div class="day-num">10</div>
+      <div class="day-info">
+        <div class="day-date">Wednesday · August 19</div>
+        <div class="day-title">Departure Day ✈</div>
+        <div class="day-tags"><span class="tag tag-r">Check Out 11 AM</span><span class="tag tag-b">Flight 5:15 PM</span></div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="travel-banner">
+        <div class="route">🏠 <span>Osaka (Taisho)</span> <span class="arr">→</span> <span>Airport</span></div>
+        <strong>Leave by 1:00 PM latest for a 5:15 PM flight</strong><br>
+        Osaka → Kansai Airport (KIX): Taisho → Namba → Nankai Airport Express (~40 min) · ~¥1,500<br>
+        OR Shin-Osaka → Airport via Haruka Express (~75 min) · ~¥3,000
+      </div>
+      <div class="acts">
+        <div class="act">
+          <div class="act-icon i-r">🏠</div>
+          <div class="act-body">
+            <div class="act-name">Check Out Osaka Airbnb</div>
+            <div class="act-time">By 11:00 AM · Pack the night before</div>
+            <ul class="act-notes">
+              <li class="warn">Leave by 11 AM — do not cut it close</li>
+              <li>Grab a final convenience store breakfast near Taisho Station</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-o">☕</div>
+          <div class="act-body">
+            <div class="act-name">Final Osaka Hours</div>
+            <div class="act-time">11:00 AM–1:00 PM</div>
+            <ul class="act-notes">
+              <li>Dotonbori is 15 min from Taisho — grab a final lunch, last walk along the canal</li>
+              <li>Pick up any last-minute souvenirs at Don Quijote in Namba</li>
+            </ul>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act-icon i-b">✈</div>
+          <div class="act-body">
+            <div class="act-name">Head to Airport — Flight 5:15 PM</div>
+            <div class="act-time">Leave for airport by 1:30 PM at the latest</div>
+            <ul class="act-notes">
+              <li>Check-in online the night before — saves at least 30 min</li>
+              <li>Kansai Airport (KIX): Nankai Rapi:t Express from Namba, ~40 min, ¥1,500</li>
+              <li class="tip">Airport has great last-minute souvenir shopping inside security</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end itinerary -->
+
+<!-- ============================================================ -->
+<!-- TICKETS PAGE -->
+<!-- ============================================================ -->
+<div id="pg-tickets" class="page">
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">🚨 Buy Immediately</div><div class="sec-line"></div></div>
+
+  <div class="pay-card urgent fade-in">
+    <div class="pay-badge b-urgent">🚨 Buy Now — Sells Out Fast</div>
+    <div class="pay-name">TeamLab Planets</div>
+    <div class="pay-day">Day 4 · Thursday August 13 · Morning</div>
+    <div class="pay-price">~$24 USD</div>
+    <div class="pay-sub">¥3,600 JPY per person · Toyosu, Tokyo</div>
+    <ul class="pay-notes">
+      <li>Sells out 1+ month in advance in August — do not wait</li>
+      <li>Book the earliest morning slot available for Aug 13</li>
+      <li>Go barefoot — lockers provided for shoes at entrance</li>
+      <li>Water features — no white clothes, wear easy slip-on shoes</li>
+      <li>~1.5 hrs inside · One of the best experiences in all of Tokyo</li>
+    </ul>
+    <a class="bk-link" href="https://teamlabplanets.dmm.com/en" target="_blank">teamlabplanets.dmm.com/en</a>
+  </div>
+
+  <div class="pay-card urgent fade-in">
+    <div class="pay-badge b-urgent">🚨 Buy Now — Peak Season</div>
+    <div class="pay-name">Sumo Wrestling Show</div>
+    <div class="pay-day">Day 4 · Thursday August 13 · Evening · Shinjuku</div>
+    <div class="pay-price">~$69–$76</div>
+    <div class="pay-sub">Per person · Shinjuku venue · ~1.5–2 hrs</div>
+    <ul class="pay-notes">
+      <li>August = no official tournament — this Shinjuku show is the best tourist option</li>
+      <li>Already in Shinjuku that night — perfect timing, no extra travel</li>
+      <li>Includes dinner (chicken hot pot) + photo with wrestlers</li>
+      <li>Fills up fast in August — book now</li>
+    </ul>
+    <a class="bk-link" href="https://www.getyourguide.com/tokyo-l193/tokyo-shinjuku-sumo-show-experience-with-photo-t1042988" target="_blank">GetYourGuide — Shinjuku Sumo Show</a>
+  </div>
+
+  <div class="pay-card urgent fade-in">
+    <div class="pay-badge b-urgent">🚨 Buy Now — Online Only</div>
+    <div class="pay-name">Universal Studios Japan</div>
+    <div class="pay-day">Day 8 · Monday August 17 · All Day</div>
+    <div class="pay-price">~$80 USD</div>
+    <div class="pay-sub">¥11,900 JPY · August peak price · 1-Day Studio Pass</div>
+    <ul class="pay-notes">
+      <li>Cannot buy at the gate anymore — online purchase required</li>
+      <li>August is peak season — sells out weeks in advance</li>
+      <li>Download the official USJ app BEFORE you go</li>
+      <li>Use the app to grab Super Nintendo World timed entry when you walk in</li>
+      <li>Arrive at 9 AM opening — run to Nintendo World first</li>
+    </ul>
+    <a class="bk-link" href="https://www.usjticketing.com/" target="_blank">usjticketing.com</a>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">✓ Already Paid</div><div class="sec-line"></div></div>
+
+  <div class="pay-card done fade-in">
+    <div class="pay-badge b-done">✓ Paid</div>
+    <div class="pay-name">Mt. Fuji Private Tour</div>
+    <div class="pay-day">Day 3 · Wednesday August 12 · Meet 8:00 AM Tokyo Station Hotel</div>
+    <div class="pay-price">$91.68</div>
+    <div class="pay-sub">Owe Kevin · Already paid ✓</div>
+    <ul class="pay-notes">
+      <li>Meet at Tokyo Station Hotel lobby, 8 AM sharp</li>
+      <li>Leave Hirai Airbnb by 7:30 AM — 30 min by JR Sobu Line to Tokyo Station</li>
+      <li>Wear layers — 5th station can be 65–75°F, summit much colder</li>
+      <li>Bring cash for food and snacks at the 5th station</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">🕐 Buy Before Trip</div><div class="sec-line"></div></div>
+
+  <div class="pay-card soon fade-in">
+    <div class="pay-badge b-soon">Buy 1–2 Weeks Before</div>
+    <div class="pay-name">Tokyo Skytree</div>
+    <div class="pay-day">Day 2 · Tuesday August 11 · Morning</div>
+    <div class="pay-price">~$23 USD</div>
+    <div class="pay-sub">¥3,500 JPY · Tembo Deck (350m) + Tembo Galleria (450m) combo</div>
+    <ul class="pay-notes">
+      <li>Buying online saves ¥500 vs buying at the counter on the day</li>
+      <li>Book a morning slot — opens 10 AM weekdays</li>
+      <li>On clear days, Mt. Fuji visible from the top</li>
+      <li>Glass floor panel at 350m — do not miss</li>
+    </ul>
+    <a class="bk-link" href="https://en.tokyo-skytree.jp/ticket/" target="_blank">en.tokyo-skytree.jp/ticket</a>
+  </div>
+
+  <div class="pay-card soon fade-in">
+    <div class="pay-badge b-soon">Buy Anytime on Klook</div>
+    <div class="pay-name">Nunobiki Herb Garden + Ropeway</div>
+    <div class="pay-day">Day 9 · Tuesday August 18 · Afternoon/Sunset</div>
+    <div class="pay-price">~$13 USD</div>
+    <div class="pay-sub">¥2,000 JPY · Round-trip ropeway + garden admission</div>
+    <ul class="pay-notes">
+      <li>Klook saves ¥200 vs buying on site</li>
+      <li>August hours: ropeway until 8:15 PM — perfect for sunset</li>
+      <li>5 min walk from Shin-Kobe Station</li>
+      <li>Ride to top → walk down garden → ropeway from middle station back</li>
+    </ul>
+    <a class="bk-link" href="https://www.klook.com/en-US/activity/37865-kobe-nunobiki-herb-gardens-ticket/" target="_blank">klook.com — Nunobiki Herb Garden</a>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">✅ Free — No Ticket Needed</div><div class="sec-line"></div></div>
+
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Fushimi Inari Taisha</div>
+    <div class="pay-day">Day 6 · Aug 15 · Arrive 6 AM</div>
+    <ul class="pay-notes"><li>Open 24/7 · Go at dawn for empty gates · Hike as far up as you can</li></ul>
+  </div>
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Sensō-ji + Nakamise Street</div>
+    <div class="pay-day">Day 2 · Aug 11 · 10:00 AM</div>
+    <ul class="pay-notes"><li>Most iconic temple in Tokyo · Nakamise opens 9 AM — eat everything</li></ul>
+  </div>
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Arashiyama Bamboo Forest</div>
+    <div class="pay-day">Day 7 · Aug 16 · 7 AM Dawn</div>
+    <ul class="pay-notes"><li>Open 24/7 · Most surreal natural experience in Japan</li></ul>
+  </div>
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Shibuya Crossing</div>
+    <div class="pay-day">Day 4 · Aug 13 · Afternoon</div>
+    <ul class="pay-notes"><li>Starbucks above has the best view · Walk the crossing too, don't just watch</li></ul>
+  </div>
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Gion District · Nishiki Market</div>
+    <div class="pay-day">Day 6 · Aug 15 · Midday</div>
+    <ul class="pay-notes"><li>Walk Hanamikoji Street · Graze Nishiki for lunch</li></ul>
+  </div>
+  <div class="pay-card free-c fade-in">
+    <div class="pay-badge b-free">Free</div>
+    <div class="pay-name">Suma Beach + Kobe Waterfront</div>
+    <div class="pay-day">Day 9 · Aug 18 · Morning</div>
+    <ul class="pay-notes"><li>1 min walk from JR Suma Station · Best beach in Kansai</li></ul>
+  </div>
+
+</div><!-- end tickets -->
+
+<!-- ============================================================ -->
+<!-- TRANSPORT PAGE -->
+<!-- ============================================================ -->
+<div id="pg-transport" class="page">
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">IC Card — Get This First</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🪙 Suica / ICOCA Card — Your Most Important Item</div>
+    <ul class="tip-list">
+      <li>Get a <strong>Suica</strong> at any JR station machine in Tokyo (Haneda, Tokyo Station)</li>
+      <li>Works on virtually <strong>every train, subway, and bus</strong> in Japan — no need to buy individual tickets</li>
+      <li>Also works at convenience stores, vending machines, and many restaurants</li>
+      <li>Load it with ¥5,000–10,000 to start — you can top up at any station</li>
+      <li>At the end of the trip, you can get a refund on the remaining balance minus a ¥220 fee</li>
+      <li><strong>OR</strong> get a digital Suica on iPhone Wallet before you leave — works just as well</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Key Routes</div><div class="sec-line"></div></div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Haneda Airport</span><span class="trans-arrow">→</span><span class="trans-from">Hirai Airbnb (Tokyo)</span><span class="trans-time">~50 min</span></div>
+    <div class="trans-detail">Keikyu Line from Haneda → Shinagawa (~15 min) · JR Sobu Rapid Line → Hirai Station (~30 min) · 5 min walk to Airbnb · <strong>Fare: ~¥700</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Hirai → Akihabara</span><span class="trans-time">~18 min</span></div>
+    <div class="trans-detail">JR Sobu Line direct from Hirai Station to Akihabara Station · <strong>Fare: ~¥200</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Hirai → Tsukiji</span><span class="trans-time">~35 min</span></div>
+    <div class="trans-detail">JR Sobu → Ochanomizu (~15 min) · Transfer to Metro Hibiya Line → Tsukiji Station · <strong>Fare: ~¥300</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Hirai → Tokyo Station</span><span class="trans-time">~30 min</span></div>
+    <div class="trans-detail">JR Sobu Rapid Line from Hirai → Tokyo Station direct · <strong>Fare: ~¥200</strong> · Use for Day 3 (Mt. Fuji) and Day 5 (Shinkansen)</div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Hirai → TeamLab (Shin-Toyosu)</span><span class="trans-time">~40 min</span></div>
+    <div class="trans-detail">JR Sobu → Kiyosumi-shirakawa (Metro Hanzomon Line) → Shin-Toyosu (Yurikamome) · <strong>Fare: ~¥400</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Tokyo → Osaka (Shinkansen)</span><span class="trans-time">~3 hrs 30 min</span></div>
+    <div class="trans-detail">Tokaido Shinkansen (Hikari or Nozomi) from Tokyo Station → Shin-Osaka · <strong>Fare: ~¥14,000</strong> · Then Osaka Station (JR, 2 min) → Taisho (Loop Line, 10 min)</div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Osaka (Taisho) → Kyoto</span><span class="trans-time">~40 min</span></div>
+    <div class="trans-detail">Taisho → Osaka Station (Loop Line, 10 min) → Kyoto Station (JR Kaisoku, 18 min) · <strong>Fare: ~¥1,100</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Osaka (Taisho) → Nara</span><span class="trans-time">~50 min</span></div>
+    <div class="trans-detail">Taisho → Osaka Station (Loop, 10 min) → Nara (JR Yamatoji Line, ~35 min) · OR via Kyoto then JR Nara Line · <strong>Fare: ~¥800</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Osaka (Taisho) → Universal Studios Japan</span><span class="trans-time">~30 min</span></div>
+    <div class="trans-detail">Taisho → Osaka Station (Loop, 10 min) → Universal City Station (JR Yumesaki Line, 8 min) · <strong>Fare: ~¥400</strong> · Runs every 10–15 min</div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Osaka (Taisho) → Suma Beach</span><span class="trans-time">~45 min</span></div>
+    <div class="trans-detail">Taisho → Osaka Station (Loop, 10 min) → Suma Station (JR Kobe Line, 30 min) · <strong>Fare: ~¥800</strong></div>
+  </div>
+
+  <div class="trans-card fade-in">
+    <div class="trans-route"><span class="trans-from">Osaka (Namba) → Kansai Airport</span><span class="trans-time">~40 min</span></div>
+    <div class="trans-detail">Nankai Rapi:t Express from Namba Station → Kansai Airport · <strong>Fare: ~¥1,500</strong> · Runs every 30 min · Taisho → Namba: ~15 min via Osaka Metro Nagahori Line</div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">📦 Luggage Delivery (Takuhaibin)</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">📦 How to Send Bags Tokyo → Osaka (Use This!)</div>
+    <ul class="tip-list">
+      <li>Service called <strong>Yamato Transport</strong> (ヤマト運輸) — Japan's best luggage forwarding service</li>
+      <li><strong>Step 1:</strong> Go to the FamilyMart on Hirai main street (5 min from Tokyo Airbnb)</li>
+      <li><strong>Step 2:</strong> Ask for a <strong>Takkyubin</strong> slip at the counter — they'll have it</li>
+      <li><strong>Step 3:</strong> Fill in your Osaka Airbnb address: 2-chōme-3-12 Sangenyanishi 101, Taishō-ku, Osaka 551-0001</li>
+      <li><strong>Step 4:</strong> Drop off by midnight on Aug 13 → bags arrive Osaka Aug 14–15</li>
+      <li><strong>Cost:</strong> ~¥1,500–2,000 ($10–13) per bag depending on size</li>
+      <li><strong>Result:</strong> You ride the Shinkansen with just a daypack like a pro</li>
+      <li>Key phrase: <strong>"Takkyubin onegaishimasu"</strong> (たっきゅうびん おねがいします)</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Getting Around Tips</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🗺 Navigation</div>
+    <ul class="tip-list">
+      <li><strong>Google Maps</strong> works perfectly for Japanese trains — use it for every route, trust it completely</li>
+      <li>Always follow the Google Maps walking directions in stations — Japanese train stations are enormous</li>
+      <li>Look for the <strong>platform number</strong> in Google Maps before entering the station — saves confusion</li>
+      <li>IC card gates: tap your Suica card on the reader, don't insert it</li>
+      <li>If you get on the wrong train: stay calm, get off at the next stop, check Google Maps, try again</li>
+    </ul>
+  </div>
+
+</div><!-- end transport -->
+
+<!-- ============================================================ -->
+<!-- WORDS PAGE -->
+<!-- ============================================================ -->
+<div id="pg-words" class="page">
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Essential Survival Phrases</div><div class="sec-line"></div></div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">ありがとう</div>
+      <div class="word-rom">Arigatou gozaimasu</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Thank you</div>
+      <div class="word-use">Use constantly. The longer version (gozaimasu) is more polite. Just saying "arigatou" is fine among friends.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">すみません</div>
+      <div class="word-rom">Sumimasen</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Excuse me / Sorry</div>
+      <div class="word-use">Most useful word in Japan. Use to get attention, squeeze past people, call a waiter, or apologize. Say this constantly.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">これください</div>
+      <div class="word-rom">Kore kudasai</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">This one, please</div>
+      <div class="word-use">Point at anything on the menu or in the case and say this. Works everywhere.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">いくらですか</div>
+      <div class="word-rom">Ikura desu ka?</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">How much is this?</div>
+      <div class="word-use">Point at an item and ask this. They'll show you a calculator or write the number.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">どこですか</div>
+      <div class="word-rom">Doko desu ka?</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Where is ___?</div>
+      <div class="word-use">Say the place name first: "Toire [toilet] wa doko desu ka?" Shows a map and they'll point.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">トイレ</div>
+      <div class="word-rom">Toire</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Bathroom / Toilet</div>
+      <div class="word-use">Japan has incredible public bathrooms — they're everywhere. Just say "toire wa doko desu ka?"</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">英語</div>
+      <div class="word-rom">Eigo</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">English</div>
+      <div class="word-use">"Eigo wa hanasemasu ka?" = Do you speak English? Most tourism staff will try their best.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">わかりません</div>
+      <div class="word-rom">Wakarimasen</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">I don't understand</div>
+      <div class="word-use">Say this with a polite smile when lost. They'll try a different approach — often showing Google Translate.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">ください</div>
+      <div class="word-rom">Kudasai</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Please (give me)</div>
+      <div class="word-use">Add to anything: "Mizu kudasai" = Water please. "Menyu kudasai" = Menu please.</div>
+    </div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div>
+      <div class="word-jp">おいしい</div>
+      <div class="word-rom">Oishii</div>
+    </div>
+    <div class="word-body">
+      <div class="word-en">Delicious!</div>
+      <div class="word-use">Say this to anyone who gives you food. It will make their day. Say it with feeling.</div>
+    </div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Food Words You'll See</div><div class="sec-line"></div></div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">ラーメン</div><div class="word-rom">Ramen</div></div>
+    <div class="word-body"><div class="word-en">Noodle soup</div><div class="word-use">Tonkotsu (pork broth), shoyu (soy), miso — always order a side of gyoza (dumplings).</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">居酒屋</div><div class="word-rom">Izakaya</div></div>
+    <div class="word-body"><div class="word-en">Japanese pub / bar with food</div><div class="word-use">Order lots of small plates and share. Great for groups. Look for the red lantern outside.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">定食</div><div class="word-rom">Teishoku</div></div>
+    <div class="word-body"><div class="word-en">Set meal</div><div class="word-use">Comes with rice, miso soup, main dish, and pickles. Best value lunch option anywhere.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">たこ焼き</div><div class="word-rom">Takoyaki</div></div>
+    <div class="word-body"><div class="word-en">Octopus balls</div><div class="word-use">Osaka's signature street food. Crispy outside, molten inside. Must eat in Osaka — let them cool a minute.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">お好み焼き</div><div class="word-rom">Okonomiyaki</div></div>
+    <div class="word-body"><div class="word-en">Savory pancake</div><div class="word-use">Osaka-style or Hiroshima-style. Filled with cabbage, meat, noodles. Order one and share.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">会計</div><div class="word-rom">Kaikei</div></div>
+    <div class="word-body"><div class="word-en">The bill / Check please</div><div class="word-use">Say "Kaikei onegaishimasu" or mime writing to ask for the check. Tipping is NOT done in Japan.</div></div>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Signs You'll See Everywhere</div><div class="sec-line"></div></div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">出口</div><div class="word-rom">Deguchi</div></div>
+    <div class="word-body"><div class="word-en">Exit</div><div class="word-use">You will see this constantly in train stations. Follow it to get out.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">入口</div><div class="word-rom">Iriguchi</div></div>
+    <div class="word-body"><div class="word-en">Entrance</div><div class="word-use">Entrance to stores, temples, train platforms.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">禁止</div><div class="word-rom">Kinshi</div></div>
+    <div class="word-body"><div class="word-en">Prohibited / No ___</div><div class="word-use">If you see this on a sign, don't do whatever the picture shows. Japan takes rules seriously.</div></div>
+  </div>
+
+  <div class="word-card fade-in">
+    <div><div class="word-jp">無料</div><div class="word-rom">Muryou</div></div>
+    <div class="word-body"><div class="word-en">Free</div><div class="word-use">Good word. Look for this at museum exhibits, castle grounds, park entrances.</div></div>
+  </div>
+
+</div><!-- end words -->
+
+<!-- ============================================================ -->
+<!-- TIPS PAGE -->
+<!-- ============================================================ -->
+<div id="pg-tips" class="page">
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Before You Leave</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">✅ Before You Get On the Plane</div>
+    <ul class="tip-list">
+      <li>Pay Kevin <strong>$91.68</strong> for the Mt. Fuji tour</li>
+      <li>Buy TeamLab, Sumo Show, and Universal tickets — do this NOW</li>
+      <li>Download: Google Maps (offline Tokyo + Osaka maps), Google Translate (Japanese camera mode), USJ app</li>
+      <li>Get a digital Suica on iPhone Wallet, or plan to get one at Haneda ATM on arrival</li>
+      <li>Notify your bank you're traveling to Japan so your card doesn't get blocked</li>
+      <li>Pack a <strong>portable charger</strong> — you'll use Google Maps all day and it drains your battery</li>
+      <li>Bring a small <strong>day backpack</strong> — you'll need it for beach, temple, and hiking days</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Weather</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🌡 August in Japan — What to Expect</div>
+    <ul class="tip-list">
+      <li>Tokyo daily high: <strong>87–95°F</strong> · Osaka daily high: <strong>89–97°F</strong> · Very humid both cities</li>
+      <li>Feels like 100°F+ with humidity — this is not a mild summer heat</li>
+      <li>Carry a small <strong>hand towel</strong> and a <strong>portable fan</strong> — everyone uses them in Japan</li>
+      <li>Convenience store cold drinks will save your life (7-Eleven, Lawson, FamilyMart)</li>
+      <li>Vending machines are everywhere — cold drinks for ¥100–150</li>
+      <li>Mt. Fuji 5th Station: <strong>65–75°F</strong> — bring a light layer</li>
+      <li>Arashiyama + Fushimi hike: start early to avoid peak heat — both days you leave before 6 AM</li>
+      <li>Typhoon season peaks in August-September — check weather apps and have backup indoor plans</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Money</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">💴 Cash & Payments</div>
+    <ul class="tip-list">
+      <li>Japan is <strong>heavily cash-based</strong> — many restaurants, temples, and markets are cash-only</li>
+      <li>Get ¥30,000–50,000 (~$200–330) at the Haneda ATM when you land</li>
+      <li>Best ATMs for international cards: <strong>7-Eleven ATM</strong>, <strong>Japan Post ATM</strong> — both widely available</li>
+      <li>Carry small bills — ¥5,000 or ¥1,000 notes work everywhere</li>
+      <li>IC card (Suica) works at convenience stores, which are basically everywhere</li>
+      <li><strong>Tipping is not a thing</strong> in Japan — leaving money on the table is confusing to staff</li>
+      <li>Tax-free shopping: show your passport at major stores — saves 8–10% on purchases</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Culture & Rules</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🎌 Things That Matter in Japan</div>
+    <ul class="tip-list">
+      <li><strong>Don't eat while walking</strong> — it's considered rude, especially near temples</li>
+      <li><strong>No phone calls on trains</strong> — keep voices low, phones on silent</li>
+      <li><strong>Trash cans are very rare</strong> — carry a small bag for your trash until a convenience store</li>
+      <li>Queues are sacred — always form an orderly line, never cut</li>
+      <li>Escalators: stand on the left, walk on the right (Osaka is reversed: stand right, walk left)</li>
+      <li>Bow slightly when someone helps you — small but goes a long way</li>
+      <li>Shoes off at some traditional spaces — wear clean socks every day</li>
+      <li><strong>Tattoos:</strong> some places have restrictions (certain onsen, some beach zones) — cover if possible</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Convenience Stores</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🏪 Convenience Stores Are Actually Amazing</div>
+    <ul class="tip-list">
+      <li>7-Eleven, Lawson, and FamilyMart are open 24/7 and are genuinely good</li>
+      <li>Hot food at the counter: fried chicken (karaage), steamed buns, onigiri, sandwiches</li>
+      <li>Cold soba, curry, premium sandwiches — all better than most fast food at home</li>
+      <li>ATM inside every 7-Eleven — most reliable for international cards</li>
+      <li>Luggage forwarding, bill payment, event tickets — they can do almost anything</li>
+      <li>The egg salad sandwich (tamagosando) at Lawson is legendary — try it</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Shopping</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🛍 Shopping Tips</div>
+    <ul class="tip-list">
+      <li>Bring passport everywhere — most stores offer <strong>8–10% tax-free shopping</strong> for tourists</li>
+      <li><strong>Don Quijote (Donki)</strong> — open 24 hrs, cheap souvenirs, snacks, everything. Hit the one in Osaka Namba</li>
+      <li><strong>Akihabara</strong> (Day 2) — electronics, anime, retro games — bring passport for Yodobashi tax-free</li>
+      <li><strong>Daiso</strong> or <strong>Seria</strong> (¥100 shops) — lightweight souvenirs for ¥100 each, great for gifts</li>
+      <li>Nishiki Market (Day 6) — Kyoto food and local crafts, best edible souvenirs</li>
+      <li>Pack light on the way there to leave room for things you buy</li>
+    </ul>
+  </div>
+
+  <div class="sec-label"><div class="sec-line"></div><div class="sec-text">Emergency Info</div><div class="sec-line"></div></div>
+
+  <div class="tip-box fade-in">
+    <div class="tip-title">🆘 Good to Know</div>
+    <ul class="tip-list">
+      <li><strong>Emergency:</strong> 110 (Police) · 119 (Fire/Ambulance)</li>
+      <li>Japan is one of the safest countries in the world — crime is extremely rare</li>
+      <li><strong>Lost your wallet?</strong> Go to the nearest koban (police box, small police booth) — extremely helpful and common</li>
+      <li><strong>Google Translate camera mode</strong> — point at any sign or menu to translate instantly, works offline if you download Japanese</li>
+      <li>In medical emergencies, go to a hospital — most have English-speaking staff in major cities</li>
+      <li>Carry a <strong>card with your Airbnb address</strong> written in Japanese — show it to taxi drivers or if lost</li>
+    </ul>
+  </div>
+
+</div><!-- end tips -->
+
+</div><!-- end main -->
+
+<div class="footer">
+  <span class="footer-jp">日本の旅</span>
+  August 10–19, 2025 · Tokyo · Kyoto · Osaka · Kobe
+</div>
+
+<script>
+function go(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.main').offsetTop - 20, behavior: 'smooth' });
+  setTimeout(checkFade, 100);
+}
+
+function tog(card) {
+  const wasOpen = card.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.day-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+function checkFade() {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight - 50) el.classList.add('vis');
+  });
+}
+
+window.addEventListener('scroll', checkFade, { passive: true });
+window.addEventListener('load', () => setTimeout(checkFade, 400));
+
+// Open Day 1 on load
+setTimeout(() => {
+  const first = document.querySelector('.day-card');
+  if (first) first.classList.add('open');
+  checkFade();
+}, 1600);
+</script>
+</body>
+</html>
